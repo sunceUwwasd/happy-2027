@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>2027 年度专属贺电 · 王总亲启</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Noto Serif SC',serif;background-color:#f8f3e9;background-image:radial-gradient(#e5d5be .7px,transparent .7px),radial-gradient(#e5d5be .7px,#f8f3e9 .7px);background-size:28px 28px;background-position:0 0,14px 14px;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.font-handwriting{font-family:'Ma Shan Zheng',cursive,'Noto Serif SC',serif}
+.washi-tape{background:rgba(200,62,55,.22);box-shadow:0 1px 3px rgba(0,0,0,.08);border-left:2px dashed rgba(255,255,255,.4);border-right:2px dashed rgba(255,255,255,.4)}
+.wax-seal{background:radial-gradient(circle at 35% 35%,#d6453a 0%,#9b221b 65%,#75130d 100%);box-shadow:0 6px 15px rgba(155,34,27,.4),inset 0 2px 4px rgba(255,190,180,.3),inset 0 -3px 6px rgba(0,0,0,.35)}
+@keyframes pulse-gentle{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.animate-pulse-gentle{animation:pulse-gentle 2.4s ease-in-out infinite}
+.paper-card{background-color:#fffdf9;box-shadow:0 12px 35px -8px rgba(115,85,50,.18),inset 0 0 0 1px rgba(212,175,105,.35)}
+.card-hidden{opacity:0;transform:translateY(30px) scale(.95);pointer-events:none}
+.card-visible{opacity:1;transform:none;pointer-events:auto}
+.envelope-exit{opacity:0;transform:translateY(-40px) scale(.92);pointer-events:none}
+#fx-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+.toast-show{opacity:1;transform:translate(-50%,0)}
+.toast-hide{opacity:0;transform:translate(-50%,16px);pointer-events:none}
+</style></head>
+<body class="min-h-screen flex items-center justify-center p-4 text-[#4a392d] relative select-none">
+<canvas id="fx-canvas"></canvas>
+<main class="relative w-full max-w-[390px] mx-auto z-20 flex flex-col items-center justify-center">
+<section id="envelope-view" class="w-full transition-all duration-700 flex flex-col items-center">
+<div class="paper-card w-full rounded-2xl p-6 sm:p-8 relative overflow-hidden border border-[#e3cba0]">
+<div class="washi-tape absolute -top-2 left-1/2 -translate-x-1/2 w-28 h-6 -rotate-1 rounded-sm"></div>
+<div class="absolute top-5 right-5 w-14 h-16 border-2 border-dashed border-[#b63c33]/50 bg-[#fbf5ea] rounded flex flex-col items-center justify-center rotate-6 shadow-sm">
+<span class="text-[10px] tracking-widest text-[#b63c33] font-semibold">丙午</span>
+<span class="text-lg font-handwriting text-[#b63c33] leading-none my-0.5">2027</span>
+<span class="text-[9px] text-[#a07c55]">贺电邮票</span></div>
+<div class="mt-12 mb-10 text-center space-y-3">
+<div class="inline-block px-3 py-1 rounded-full bg-[#b63c33]/10 text-[#a52a22] text-xs tracking-[0.2em]">NEW YEAR GREETING</div>
+<h1 class="text-2xl font-bold tracking-wider text-[#3b291e]">2027 年度专属贺电</h1>
+<div class="flex items-center justify-center gap-2 text-[#a52a22]"><span class="h-[1px] w-8 bg-[#c8a165]/60"></span><span class="font-handwriting text-xl tracking-widest">王总亲启</span><span class="h-[1px] w-8 bg-[#c8a165]/60"></span></div>
+</div>
+<div class="flex flex-col items-center pt-2 pb-4">
+<button id="open-btn" class="wax-seal animate-pulse-gentle w-20 h-20 rounded-full flex items-center justify-center text-[#fdf3e7] border-2 border-[#e5a89d]/40"><span class="font-handwriting text-3xl">拆</span></button>
+<p class="text-xs text-[#8f745c] mt-4 tracking-widest">点击火漆印章拆封</p></div>
+<div class="mt-2 pt-3 border-t border-dashed border-[#dfd0b8] flex justify-between text-[11px] text-[#9b8269]"><span>文体部前部员 · 敬呈</span><span>NO. 20270101</span></div>
+</div></section>
+<section id="card-view" class="w-full absolute top-1/2 -translate-y-1/2 transition-all duration-700 card-hidden">
+<div class="paper-card w-full rounded-2xl p-6 sm:p-7 relative border border-[#dec397]">
+<div class="washi-tape absolute -top-3 left-8 w-20 h-5 -rotate-3 rounded-sm"></div>
+<div class="flex items-center justify-between pb-3 mb-5 border-b border-dashed border-[#dec9ab]">
+<span class="text-xs tracking-widest text-[#8f6c4a]">● 2027 · 新年特辑</span>
+<span class="text-[11px] px-2 py-0.5 rounded bg-[#f5ebe0] text-[#a52a22] border border-[#e6ccb2]">手账素材 #01</span></div>
+<p class="text-[14.5px] leading-relaxed text-[#5c4738] mb-5 text-justify">经本人在跨年夜认真思索、反复斟酌，现特呈上2027年度专属手账素材一份，请查收：</p>
+<div class="relative bg-[#fbf4e9] border border-[#e5cfaa] rounded-xl p-5 my-4">
+<p class="text-[19px] leading-[1.85] text-[#9b221b] font-semibold text-center tracking-wider">岁序更替，华章日新。<br>王总在崭新的一年里，<br>心有繁花，步履从容。<br>新年快乐，万事胜意。</p></div>
+<div class="mt-6 mb-5 flex items-end justify-between"><span class="text-xs text-[#9b8269]">✨ 建议搭配贴纸抄写</span>
+<span class="font-handwriting text-lg text-[#6e523e]">前部员 敬上 <span class="inline-flex items-center justify-center w-6 h-6 border border-[#b63c33] text-[#b63c33] text-[10px] rounded-sm font-bold rotate-3">吉</span></span></div>
+<div class="grid grid-cols-2 gap-3 pt-4 border-t border-dashed border-[#dec9ab]">
+<button id="copy-btn" class="py-2.5 rounded-xl bg-[#b63c33] active:scale-95 text-[#fffaf2] text-sm font-medium shadow-md">📋 一键复制</button>
+<button id="firework-btn" class="py-2.5 rounded-xl bg-[#f5e7d0] active:scale-95 text-[#7a5026] text-sm font-medium border border-[#d6b47c]">🎆 放点烟花</button>
+</div></div></section>
+</main>
+<div id="toast" class="fixed bottom-8 left-1/2 toast-hide z-50 bg-[#3a261b]/95 text-[#fdf3e7] text-sm px-5 py-2.5 rounded-full shadow-xl whitespace-nowrap transition-all duration-300">已复制，请王总移步手账本抄写～</div>
+<script>
+const $=id=>document.getElementById(id);
+const COPY="岁序更替，华章日新。王总在崭新的一年里，心有繁花，步履从容。新年快乐，万事胜意。";
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.replace('toast-hide','toast-show');clearTimeout(tt);tt=setTimeout(()=>t.classList.replace('toast-show','toast-hide'),2600)}
+$('open-btn').onclick=()=>{burst();$('envelope-view').classList.add('envelope-exit');setTimeout(()=>{$('envelope-view').style.display='none';$('card-view').classList.replace('card-hidden','card-visible');firework(innerWidth*.5,innerHeight*.25)},420)};
+$('copy-btn').onclick=()=>{const ta=document.createElement('textarea');ta.value=COPY;ta.style.cssText='position:fixed;top:-9999px';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('已复制，请王总移步手账本抄写～')}catch(e){toast('请长按上方祝福语手动复制哦～')}ta.remove()};
+$('firework-btn').onclick=()=>{firework(innerWidth*(.25+Math.random()*.5),innerHeight*(.14+Math.random()*.22));setTimeout(()=>firework(innerWidth*(.2+Math.random()*.6),innerHeight*(.12+Math.random()*.2)),220)};
+const cv=$('fx-canvas'),ctx=cv.getContext('2d');
+function rs(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',rs);rs();
+const petals=Array.from({length:22},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,s:Math.random()*4+2.5,vy:Math.random()*.7+.35,vx:Math.random()*.6-.3,a:Math.random()*6.28,spin:(Math.random()-.5)*.04,c:['#f2c2c2','#e8a598','#e5c17d','#f5d9a8'][Math.floor(Math.random()*4)],o:Math.random()*.55+.25}));
+let sparks=[];
+function burst(){const cols=['#d6453a','#e6b85c','#f5d799','#e87a70','#fff'];for(let i=0;i<45;i++){const a=Math.random()*6.28,sp=Math.random()*6+2.5;sparks.push({x:cv.width/2,y:cv.height/2,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-2.5,life:1,decay:Math.random()*.015+.01,c:cols[i%5],s:Math.random()*3.5+2,g:.14})}}
+function firework(x,y){const pal=[['#ff5e57','#ffdd59','#ffc048','#fff'],['#e84393','#fdcb6e','#fab1a0','#ffeaa7'],['#d63031','#f1c40f','#ff9f43','#fff6e5']][Math.floor(Math.random()*3)];for(let i=0;i<42;i++){const a=6.28*i/42,sp=Math.random()*3.8+1.4;sparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,decay:Math.random()*.016+.012,c:pal[i%4],s:Math.random()*2.8+1.5,g:.06})}}
+(function anim(){ctx.clearRect(0,0,cv.width,cv.height);
+for(const p of petals){p.y+=p.vy;p.x+=p.vx+Math.sin(p.a)*.3;p.a+=p.spin;if(p.y>cv.height+10){p.y=-10;p.x=Math.random()*cv.width}ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.globalAlpha=p.o;ctx.fillStyle=p.c;ctx.beginPath();ctx.ellipse(0,0,p.s,p.s*.6,0,0,6.28);ctx.fill();ctx.restore()}
+sparks=sparks.filter(s=>{s.x+=s.vx;s.y+=s.vy;s.vy+=s.g;s.vx*=.985;s.life-=s.decay;if(s.life<=0)return false;ctx.globalAlpha=Math.max(s.life,0);ctx.fillStyle=s.c;ctx.beginPath();ctx.arc(s.x,s.y,s.s,0,6.28);ctx.fill();ctx.globalAlpha=1;return true});
+requestAnimationFrame(anim)})();
+</script></body></html>
